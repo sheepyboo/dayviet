@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học liệu Nhóm 2 – Luyện tập & Vận dụng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1B3A6B;
+    --navy2: #2C5282;
+    --green: #1A5C38;
+    --green2: #22543D;
+    --gold: #B7791F;
+    --gold2: #F6E05E;
+    --purple: #553C9A;
+    --red: #C53030;
+    --bg: #FAFAF8;
+    --bg2: #F0EFE9;
+    --text: #1A1A1A;
+    --text2: #4A4A4A;
+    --border: #DDD8CC;
+    --white: #FFFFFF;
+    --slide-h: 540px;
+  }
+  body { font-family: 'Be Vietnam Pro', sans-serif; background: #E8E5DC; min-height: 100vh; color: var(--text); }
+
+  /* NAV */
+  .nav { background: var(--navy); padding: 0; display: flex; align-items: center; gap: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,.3); }
+  .nav-logo { padding: 14px 24px; color: white; font-weight: 700; font-size: 14px; border-right: 1px solid rgba(255,255,255,.15); white-space: nowrap; }
+  .nav-logo span { color: var(--gold2); }
+  .nav-tabs { display: flex; overflow-x: auto; flex: 1; }
+  .nav-tab { padding: 14px 20px; color: rgba(255,255,255,.65); font-size: 13px; font-weight: 500; cursor: pointer; border: none; background: none; white-space: nowrap; border-bottom: 3px solid transparent; transition: all .2s; }
+  .nav-tab:hover { color: white; background: rgba(255,255,255,.06); }
+  .nav-tab.active { color: white; border-bottom-color: var(--gold2); background: rgba(255,255,255,.08); }
+  .nav-print { margin-left: auto; padding: 10px 18px; background: rgba(255,255,255,.12); color: white; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; font-size: 12px; cursor: pointer; margin-right: 12px; font-family: inherit; transition: background .2s; }
+  .nav-print:hover { background: rgba(255,255,255,.2); }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* SLIDES */
+  .slides-wrap { padding: 24px; max-width: 960px; margin: 0 auto; }
+  .slide-counter { text-align: center; font-size: 13px; color: #888; margin-bottom: 12px; font-weight: 500; letter-spacing: .05em; }
+  .slides-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
+  .slide-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--navy); background: white; color: var(--navy); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; transition: all .15s; }
+  .slide-btn:hover { background: var(--navy); color: white; }
+  .slide-btn:disabled { opacity: .3; cursor: default; }
+  .slide-dots { display: flex; gap: 6px; }
+  .slide-dot { width: 8px; height: 8px; border-radius: 50%; background: #CCC; cursor: pointer; transition: all .2s; }
+  .slide-dot.active { background: var(--navy); transform: scale(1.3); }
+
+  .slide { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.12); min-height: var(--slide-h); display: none; }
+  .slide.active { display: flex; flex-direction: column; }
+
+  .slide-cover { background: linear-gradient(135deg, var(--green) 0%, #2D7A52 100%); color: white; justify-content: center; align-items: center; text-align: center; padding: 60px 80px; }
+  .slide-cover .tag { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); padding: 6px 16px; border-radius: 20px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; display: inline-block; margin-bottom: 28px; }
+  .slide-cover h1 { font-family: 'Playfair Display', serif; font-size: 36px; line-height: 1.2; margin-bottom: 20px; }
+  .slide-cover .sub { font-size: 15px; opacity: .8; line-height: 1.7; max-width: 520px; }
+  .slide-cover .badge { margin-top: 32px; display: inline-flex; gap: 24px; }
+  .slide-cover .badge-item { font-size: 12px; opacity: .75; display: flex; align-items: center; gap: 6px; }
+  .slide-cover .badge-item::before { content: '●'; color: var(--gold2); font-size: 8px; }
+
+  .slide-content { padding: 40px 48px; flex: 1; display: flex; flex-direction: column; }
+  .slide-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid #F0EFE9; }
+  .slide-step { background: var(--navy); color: white; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; margin-top: 4px; }
+  .slide-step.green { background: var(--green); }
+  .slide-step.gold { background: var(--gold); }
+  .slide-step.purple { background: var(--purple); }
+  .slide-title { font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .slide-subtitle { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
+  .col-box { background: var(--bg2); border-radius: 8px; padding: 20px; border-left: 4px solid var(--navy); }
+  .col-box.green { border-left-color: var(--green); }
+  .col-box.gold { border-left-color: var(--gold); }
+  .col-box.purple { border-left-color: var(--purple); }
+  .col-box h3 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .col-box.green h3 { color: var(--green); }
+  .col-box.gold h3 { color: var(--gold); }
+  .col-box.purple h3 { color: var(--purple); }
+
+  .point-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .point-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--text2); }
+  .point-list li::before { content: '▶'; color: var(--navy); font-size: 9px; margin-top: 4px; flex-shrink: 0; }
+  .col-box.green .point-list li::before { color: var(--green); }
+  .col-box.gold .point-list li::before { color: var(--gold); }
+  .col-box.purple .point-list li::before { color: var(--purple); }
+
+  /* PROCESS FLOW */
+  .process-flow { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .process-step { display: flex; gap: 16px; align-items: stretch; }
+  .process-num { width: 110px; flex-shrink: 0; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 8px; text-align: center; color: white; }
+  .process-num.navy { background: var(--navy); }
+  .process-num.green { background: var(--green); }
+  .process-num.gold { background: var(--gold); }
+  .process-num.purple { background: var(--purple); }
+  .process-num strong { font-size: 13px; font-weight: 700; }
+  .process-num span { font-size: 10px; opacity: .85; margin-top: 2px; }
+  .process-body { background: var(--bg2); border-radius: 8px; padding: 14px 18px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .process-tag { display: inline-block; background: white; border: 1px solid var(--border); border-radius: 4px; padding: 3px 10px; font-size: 12px; color: var(--text2); font-weight: 500; margin-right: 6px; margin-bottom: 4px; }
+  .process-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+  .process-tip { font-size: 12px; color: var(--green); font-style: italic; margin-top: 4px; }
+
+  /* LEVEL CARDS */
+  .level-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+  .level-card { border-radius: 10px; overflow: hidden; }
+  .level-head { padding: 14px 18px; }
+  .level-head.basic { background: var(--navy); }
+  .level-head.advanced { background: var(--purple); }
+  .level-head h4 { color: white; font-size: 14px; font-weight: 700; }
+  .level-head p { color: rgba(255,255,255,.75); font-size: 12px; margin-top: 4px; }
+  .level-body { background: var(--bg2); border: 1px solid var(--border); border-top: none; padding: 14px 18px; }
+  .level-body ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .level-body ul li { font-size: 13px; color: var(--text2); display: flex; gap: 8px; align-items: flex-start; }
+  .level-body ul li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+  /* APPLICATION OPTIONS */
+  .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; }
+  .app-card { background: var(--bg2); border-radius: 10px; padding: 18px; border-top: 4px solid var(--navy); }
+  .app-card.green { border-top-color: var(--green); }
+  .app-card.gold { border-top-color: var(--gold); }
+  .app-card.purple { border-top-color: var(--purple); }
+  .app-card.red { border-top-color: var(--red); }
+  .app-card.teal { border-top-color: #0D7377; }
+  .app-icon { font-size: 26px; margin-bottom: 8px; }
+  .app-card h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .app-card.green h4 { color: var(--green); }
+  .app-card.gold h4 { color: var(--gold); }
+  .app-card.purple h4 { color: var(--purple); }
+  .app-card.red h4 { color: var(--red); }
+  .app-card.teal h4 { color: #0D7377; }
+  .app-card p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+  /* TIMELINE */
+  .timeline-wrap { display: flex; gap: 0; align-items: stretch; flex: 1; overflow: hidden; }
+  .time-item { flex: 1; display: flex; flex-direction: column; position: relative; }
+  .time-item::after { content: '▶'; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); color: var(--border); font-size: 12px; z-index: 1; }
+  .time-item:last-child::after { display: none; }
+  .time-head { background: var(--navy); color: white; padding: 12px 10px; text-align: center; }
+  .time-head.green { background: var(--green); }
+  .time-head.gold { background: var(--gold); }
+  .time-head.purple { background: var(--purple); }
+  .time-min { font-size: 20px; font-weight: 800; }
+  .time-min span { font-size: 11px; font-weight: 400; opacity: .8; }
+  .time-name { font-size: 11px; margin-top: 2px; opacity: .9; }
+  .time-body { background: white; border: 1px solid var(--border); border-top: none; padding: 12px; flex: 1; font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .time-tool { margin-top: 8px; font-size: 11px; color: var(--navy); font-weight: 600; background: var(--bg2); padding: 4px 8px; border-radius: 4px; display: inline-block; }
+
+  /* WORKSHEETS */
+  .ws-wrap { max-width: 820px; margin: 0 auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 32px; }
+  .ws-card { background: white; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,.08); overflow: hidden; }
+  .ws-head { padding: 20px 28px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); }
+  .ws-badge { padding: 5px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .ws-badge.blue { background: #EBF4FD; color: #1B4F8A; }
+  .ws-badge.green { background: #EDFAF0; color: #1A5C38; }
+  .ws-badge.purple { background: #F3EFFE; color: #553C9A; }
+  .ws-badge.gold { background: #FEF9EE; color: #B7791F; }
+  .ws-head h2 { font-size: 17px; font-weight: 700; color: var(--navy); }
+  .ws-head p { font-size: 13px; color: var(--text2); margin-top: 2px; }
+  .ws-body { padding: 24px 28px; }
+
+  .ws-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ws-table th { background: var(--navy); color: white; padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600; }
+  .ws-table td { padding: 0; border: 1px solid var(--border); vertical-align: top; }
+  .ws-table td.label { background: #EBF4FD; padding: 12px 14px; font-weight: 600; color: var(--navy); font-size: 13px; width: 180px; }
+  .ws-table td.label.green { background: #EDFAF0; color: var(--green); }
+  .ws-table td.label.purple { background: #F3EFFE; color: var(--purple); }
+  .ws-table td.label.gold { background: #FEF9EE; color: var(--gold); }
+  .ws-table textarea { width: 100%; border: none; outline: none; resize: none; font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; color: var(--text); padding: 12px 14px; background: white; min-height: 60px; line-height: 1.6; }
+  .ws-table textarea::placeholder { color: #BBB; }
+
+  /* Checklist */
+  .checklist-ws { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cl-group { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .cl-head { padding: 10px 16px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .cl-head.navy { background: var(--navy); color: white; }
+  .cl-head.green { background: var(--green); color: white; }
+  .cl-head.gold { background: var(--gold); color: white; }
+  .cl-head.purple { background: var(--purple); color: white; }
+  .cl-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--border); cursor: pointer; transition: background .15s; }
+  .cl-item:hover { background: var(--bg2); }
+  .cl-cb { width: 18px; height: 18px; border: 2px solid #CCC; border-radius: 4px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+  .cl-cb.checked { background: var(--navy); border-color: var(--navy); }
+  .cl-cb.checked::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+  .cl-green .cl-cb.checked { background: var(--green); border-color: var(--green); }
+  .cl-gold .cl-cb.checked { background: var(--gold); border-color: var(--gold); }
+  .cl-purple .cl-cb.checked { background: var(--purple); border-color: var(--purple); }
+  .cl-text { font-size: 13px; color: var(--text2); line-height: 1.4; }
+
+  /* Rubric */
+  .rubric-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .rubric-table th { background: var(--navy); color: white; padding: 10px 12px; text-align: center; font-weight: 600; font-size: 12px; }
+  .rubric-table th:first-child { text-align: left; width: 160px; }
+  .rubric-table td { padding: 10px 12px; border: 1px solid var(--border); vertical-align: top; font-size: 12px; line-height: 1.4; color: var(--text2); text-align: center; }
+  .rubric-table td:first-child { background: #EBF4FD; font-weight: 600; color: var(--navy); text-align: left; }
+  .rubric-table tr:nth-child(even) td:first-child { background: #DBEAFE; }
+  .score-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+  .score-4 { background: #DCFCE7; color: #15803D; }
+  .score-3 { background: #DBEAFE; color: #1D4ED8; }
+  .score-2 { background: #FEF9C3; color: #854D0E; }
+  .score-1 { background: #FEE2E2; color: #DC2626; }
+
+  /* Topic cards */
+  .topic-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 20px; }
+  .topic-card { border-radius: 8px; padding: 14px 12px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: all .2s; }
+  .topic-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+  .topic-card.selected { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(27,58,107,.15); }
+  .topic-card .t-icon { font-size: 24px; margin-bottom: 8px; }
+  .topic-card .t-name { font-size: 12px; font-weight: 700; }
+  .topic-card .t-hint { font-size: 11px; color: var(--text2); margin-top: 3px; }
+  .topic-card.t1 { background: #EBF8FF; }
+  .topic-card.t2 { background: #F0FDF4; }
+  .topic-card.t3 { background: #FFF7ED; }
+  .topic-card.t4 { background: #FDF4FF; }
+  .topic-card.t5 { background: #FFF1F2; }
+
+  /* Writing area */
+  .writing-area { border: 2px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 16px; }
+  .writing-toolbar { background: var(--bg2); padding: 10px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .writing-toolbar span { font-size: 12px; font-weight: 600; color: var(--navy); }
+  .word-count { margin-left: auto; font-size: 12px; color: var(--text2); background: white; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); }
+  .writing-area textarea { width: 100%; border: none; outline: none; resize: none; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; color: var(--text); padding: 20px; min-height: 220px; line-height: 1.8; }
+
+  /* Feedback panel */
+  .feedback-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .feedback-box { background: var(--bg2); border-radius: 8px; padding: 16px; }
+  .feedback-box h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+  .feedback-box h4.navy { color: var(--navy); }
+  .feedback-box h4.green { color: var(--green); }
+  .feedback-box textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; color: var(--text); outline: none; resize: none; min-height: 80px; line-height: 1.5; background: white; }
+  .feedback-box textarea:focus { border-color: var(--navy); }
+
+  /* Actions */
+  .ws-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .ws-btn { padding: 10px 20px; border-radius: 6px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all .15s; }
+  .ws-btn.primary { background: var(--navy); color: white; }
+  .ws-btn.primary:hover { background: var(--navy2); }
+  .ws-btn.secondary { background: var(--bg2); color: var(--navy); border: 1px solid var(--border); }
+  .ws-btn.secondary:hover { background: var(--border); }
+  .ws-btn.green { background: var(--green); color: white; }
+  .ws-btn.green:hover { background: var(--green2); }
+  .ws-btn.purple { background: var(--purple); color: white; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: white; padding: 14px 22px; border-radius: 8px; font-size: 13px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 999; box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+
+  /* Info box */
+  .info-box { background: #EBF4FD; border: 1px solid #93C5FD; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: #1E40AF; margin-bottom: 20px; }
+  .info-box strong { font-weight: 700; }
+
+  /* Print */
+  @media print {
+    .nav, .slides-nav, .ws-actions, .nav-print { display: none; }
+    .panel { display: block !important; }
+    .ws-card { box-shadow: none; border: 1px solid #CCC; break-inside: avoid; margin-bottom: 24px; }
+  }
+
+  /* Oral simulation */
+  .sim-stage { background: linear-gradient(135deg, #1B3A6B 0%, #553C9A 100%); border-radius: 12px; padding: 28px; color: white; margin-bottom: 20px; text-align: center; }
+  .sim-stage h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .sim-stage p { font-size: 13px; opacity: .8; }
+  .speaker-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .speaker-slot { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all .2s; }
+  .speaker-slot:hover { background: rgba(255,255,255,.2); }
+  .speaker-slot.active { background: rgba(255,215,0,.2); border-color: var(--gold2); }
+  .speaker-slot .sp-num { font-size: 20px; font-weight: 800; }
+  .speaker-slot .sp-label { font-size: 11px; opacity: .8; margin-top: 4px; }
+  .speaker-slot .sp-status { font-size: 11px; color: var(--gold2); margin-top: 4px; font-weight: 600; }
+
+  .audience-rating { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .rate-btn { flex: 1; min-width: 120px; padding: 10px 14px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; color: white; font-family: 'Be Vietnam Pro', sans-serif; font-size: 12px; cursor: pointer; text-align: center; transition: all .2s; }
+  .rate-btn:hover { background: rgba(255,255,255,.25); }
+  .rate-btn.rated { background: rgba(255,215,0,.25); border-color: var(--gold2); }
+
+  .struct-field { padding: 10px 18px; border-top: 1px solid var(--border); display: flex; align-items: flex-start; gap: 12px; }
+  .struct-field label { font-size: 12px; color: var(--text2); font-weight: 600; min-width: 140px; padding-top: 8px; }
+  .struct-field textarea { flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; color: var(--text); outline: none; resize: none; min-height: 52px; line-height: 1.5; transition: border-color .2s; }
+  .struct-field textarea:focus { border-color: var(--navy); }
+  .struct-section { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+  .struct-section-head { padding: 12px 18px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .struct-section-head.blue { background: var(--navy); color: white; }
+  .struct-section-head.green { background: var(--green); color: white; }
+  .struct-section-head.purple { background: var(--purple); color: white; }
+  .struct-tag { padding: 2px 10px; border-radius: 10px; font-size: 11px; background: rgba(255,255,255,.2); color: white; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Ngữ Văn 12 <span>| Nhóm 2</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPanel('slides', this)">📊 Slide bài giảng</button>
+    <button class="nav-tab" onclick="showPanel('pt', this)">📝 Phiếu tìm ý (PT)</button>
+    <button class="nav-tab" onclick="showPanel('writing', this)">✍️ Viết bài & Phản hồi</button>
+    <button class="nav-tab" onclick="showPanel('bk', this)">✅ Bảng kiểm (BK)</button>
+    <button class="nav-tab" onclick="showPanel('rubric', this)">📊 Rubric đánh giá</button>
+    <button class="nav-tab" onclick="showPanel('sim', this)">🎤 Mô phỏng phát biểu</button>
+  </div>
+  <button class="nav-print" onclick="window.print()">🖨 In học liệu</button>
+</nav>
+
+<!-- ========= SLIDES ========= -->
+<div id="panel-slides" class="panel active">
+<div class="slides-wrap">
+  <div class="slide-counter" id="slideCounter">Slide 1 / 8</div>
+  <div class="slides-nav">
+    <button class="slide-btn" id="btnPrev" onclick="changeSlide(-1)" disabled>‹</button>
+    <div class="slide-dots" id="slideDots"></div>
+    <button class="slide-btn" id="btnNext" onclick="changeSlide(1)">›</button>
+  </div>
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide slide-cover active" id="slide1">
+    <div class="tag">Ngữ Văn 12 · Nhóm 2</div>
+    <h1>Luyện tập & Vận dụng</h1>
+    <p class="sub">Viết bài phát biểu trong lễ phát động một phong trào hoặc một hoạt động xã hội</p>
+    <div class="badge">
+      <div class="badge-item">Hoạt động 3 – Luyện tập</div>
+      <div class="badge-item">Hoạt động 4 – Vận dụng</div>
+      <div class="badge-item">25–30 phút minh hoạ</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: QUY TRINH VIET -->
+  <div class="slide" id="slide2">
+    <div class="slide-content">
+      <div class="slide-header">
+        <div class="slide-step">Luyện tập</div>
+        <div>
+          <div class="slide-title">Quy trình viết 4 bước</div>
+          <div class="slide-subtitle">Dạy viết như một quá trình – không phải một sản phẩm đơn lẻ</div>
+        </div>
+      </div>
+      <div class="process-flow">
+        <div class="process-step">
+          <div class="process-num navy"><strong>Bước 1</strong><span>Chuẩn bị</span></div>
+          <div class="process-body">
+            <div><span class="process-tag">Chọn chủ đề</span><span class="process-tag">Xác định người nghe</span><span class="process-tag">Thông điệp trung tâm</span></div>
+            <p class="process-desc">Xác định mục đích giao tiếp, đối tượng, và câu hỏi cốt lõi: "Mình muốn người nghe làm gì sau bài phát biểu này?"</p>
+            <p class="process-tip">→ Phiếu tìm ý PT – phần đầu tiên</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-num green"><strong>Bước 2</strong><span>Tìm ý & Lập dàn ý</span></div>
+          <div class="process-body">
+            <div><span class="process-tag">Mở đầu gây chú ý</span><span class="process-tag">3 luận điểm thân bài</span><span class="process-tag">Kết thúc ấn tượng</span></div>
+            <p class="process-desc">Lập dàn ý theo cấu trúc: Thực trạng → Ý nghĩa → Kêu gọi hành động cụ thể. Ghi từ khoá, chưa cần câu hoàn chỉnh.</p>
+            <p class="process-tip">→ Phiếu tìm ý PT – phần dàn ý</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-num gold"><strong>Bước 3</strong><span>Viết bài</span></div>
+          <div class="process-body">
+            <div><span class="process-tag">Mức 1: Thân bài / Kết thúc ≥ 80 chữ</span><span class="process-tag">Mức 2: Toàn bộ ≥ 200 chữ</span></div>
+            <p class="process-desc">Viết theo dàn ý. Đọc to câu vừa viết để cảm nhận nhịp điệu. Cố gắng dùng ít nhất 1 câu hỏi tu từ hoặc điệp ngữ.</p>
+            <p class="process-tip">→ Tham chiếu Bảng kiểm BK trong khi viết</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-num purple"><strong>Bước 4</strong><span>Xem lại & Chỉnh sửa</span></div>
+          <div class="process-body">
+            <div><span class="process-tag">Phản hồi đồng đẳng</span><span class="process-tag">Tự đánh giá</span><span class="process-tag">Viết lại câu kết</span></div>
+            <p class="process-desc">Đổi bài với bạn, phản hồi theo Phiếu PF. Sau đó tự chỉnh sửa: xác định 2–3 điểm cần cải thiện và viết lại.</p>
+            <p class="process-tip">→ Vòng lặp: Viết → Phản hồi → Chỉnh sửa → Tốt hơn</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: LT 3.1 -->
+  <div class="slide" id="slide3">
+    <div class="slide-content">
+      <div class="slide-header">
+        <div class="slide-step">Luyện tập 3.1</div>
+        <div>
+          <div class="slide-title">Chuẩn bị & Lập dàn ý</div>
+          <div class="slide-subtitle">4 phút cá nhân → 1 phút chia sẻ cặp đôi</div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="col-box">
+          <h3>📋 Nhiệm vụ cá nhân (4 phút)</h3>
+          <ul class="point-list">
+            <li>Chọn 1 trong 5 chủ đề tình huống giao tiếp thực (thẻ đính kèm)</li>
+            <li>Xác định: Ai là người nghe? Mục đích kêu gọi là gì?</li>
+            <li>Viết thông điệp trung tâm vào Phiếu PT (1 câu)</li>
+            <li>Lập dàn ý: Mở đầu – Thân bài (3 luận điểm) – Kết thúc</li>
+          </ul>
+        </div>
+        <div class="col-box green">
+          <h3>🤝 Chia sẻ cặp đôi (1 phút)</h3>
+          <ul class="point-list">
+            <li>Đọc dàn ý cho bạn nghe (30 giây)</li>
+            <li>Bạn trả lời: Thông điệp có rõ không? Dàn ý đủ 3 phần chưa?</li>
+            <li>Ghi lại 1 gợi ý từ bạn để cải thiện dàn ý</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 16px; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 8px; padding: 14px 18px;">
+        <p style="font-size: 13px; color: #92400E;"><strong>💡 Gợi ý 5 chủ đề tình huống thực:</strong> 🌿 Sống xanh – giảm rác nhựa &nbsp;|&nbsp; 📚 Phong trào đọc sách &nbsp;|&nbsp; 🛡 Phòng chống bạo lực học đường &nbsp;|&nbsp; 🩸 Hiến máu nhân đạo &nbsp;|&nbsp; 🛠 Học nghề – phục vụ cộng đồng</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: PHAN HOA -->
+  <div class="slide" id="slide4">
+    <div class="slide-content">
+      <div class="slide-header">
+        <div class="slide-step green">Luyện tập 3.2</div>
+        <div>
+          <div class="slide-title">Viết bài – Phân hoá theo năng lực</div>
+          <div class="slide-subtitle">7 phút viết cá nhân · Tham chiếu Bảng kiểm BK trong khi viết</div>
+        </div>
+      </div>
+      <div class="level-grid">
+        <div class="level-card">
+          <div class="level-head basic">
+            <h4>📝 Mức 1 – Cơ bản</h4>
+            <p>Dành cho HS cần hỗ trợ thêm</p>
+          </div>
+          <div class="level-body">
+            <ul>
+              <li>Viết phần thân bài (2 luận điểm) hoặc phần kết thúc với lời kêu gọi</li>
+              <li>Độ dài tối thiểu: 80 chữ</li>
+              <li>Sử dụng ít nhất 1 số liệu cụ thể (logos)</li>
+              <li>Kết thúc bằng 1 lời kêu gọi trực tiếp</li>
+              <li>Có thể tham khảo ngữ liệu mẫu đã học</li>
+            </ul>
+          </div>
+        </div>
+        <div class="level-card">
+          <div class="level-head advanced">
+            <h4>🚀 Mức 2 – Nâng cao</h4>
+            <p>Dành cho HS đã nắm vững kiến thức</p>
+          </div>
+          <div class="level-body">
+            <ul>
+              <li>Viết toàn bộ bài phát biểu hoàn chỉnh</li>
+              <li>Độ dài tối thiểu: 200 chữ</li>
+              <li>Sử dụng ít nhất 2 chiến lược thuyết phục (logos + pathos / ethos)</li>
+              <li>Có điệp ngữ hoặc câu hỏi tu từ</li>
+              <li>Câu kết phải ấn tượng và dễ lan toả</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 16px; background: #EBF4FD; border-radius: 8px; padding: 14px 18px;">
+        <p style="font-size: 13px; color: #1E40AF;"><strong>📌 Sau 7 phút:</strong> Đổi bài với cặp đôi → Dùng <strong>Phiếu PF</strong> phản hồi trong 3 phút → 2 HS đọc to trước lớp → Cả lớp đánh dấu vào Bảng kiểm BK: đã thấy chiến lược nào?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: VAN DUNG -->
+  <div class="slide" id="slide5">
+    <div class="slide-content">
+      <div class="slide-header">
+        <div class="slide-step purple">Vận dụng 4.1</div>
+        <div>
+          <div class="slide-title">Mô phỏng lễ phát động – Phát biểu trước tập thể</div>
+          <div class="slide-subtitle">3–4 HS phát biểu · 1–1,5 phút/người · Cả lớp đánh giá đồng đẳng theo Rubric</div>
+        </div>
+      </div>
+      <div class="sim-stage">
+        <h3>🎤 Lễ Phát Động Thu Nhỏ</h3>
+        <p>"Chúng ta đang ở trong một lễ phát động thực sự. Mỗi bạn có 1–1,5 phút để truyền cảm hứng cho toàn trường. Hãy NÓI – không đọc nguyên văn!"</p>
+      </div>
+      <div class="two-col">
+        <div class="col-box purple">
+          <h3>🎙 Người phát biểu</h3>
+          <ul class="point-list">
+            <li>Đứng trước lớp, nhìn vào khán giả</li>
+            <li>Dùng dàn ý – không đọc nguyên văn</li>
+            <li>Nói với giọng điệu truyền cảm, có nhịp điệu</li>
+            <li>Kết thúc bằng lời kêu gọi mạnh mẽ</li>
+          </ul>
+        </div>
+        <div class="col-box gold">
+          <h3>👥 Khán giả</h3>
+          <ul class="point-list">
+            <li>Im lặng, tập trung lắng nghe</li>
+            <li>Hoàn thành Rubric đánh giá đồng đẳng</li>
+            <li>Vỗ tay sau mỗi bài phát biểu</li>
+            <li>Chia sẻ nhận xét ngắn gọn (30 giây)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: VAN DUNG CHUYEN HINH THUC -->
+  <div class="slide" id="slide6">
+    <div class="slide-content">
+      <div class="slide-header">
+        <div class="slide-step gold">Vận dụng – Mở rộng</div>
+        <div>
+          <div class="slide-title">Các hình thức vận dụng mở rộng</div>
+          <div class="slide-subtitle">Tuỳ chọn – khuyến khích sáng tạo đa phương thức</div>
+        </div>
+      </div>
+      <div class="app-grid">
+        <div class="app-card green">
+          <div class="app-icon">🎬</div>
+          <h4>Video phát biểu</h4>
+          <p>Quay video bài phát biểu (1–2 phút). Chia sẻ trong nhóm lớp hoặc đăng mạng nội bộ trường.</p>
+        </div>
+        <div class="app-card purple">
+          <div class="app-icon">🏆</div>
+          <h4>Cuộc thi diễn thuyết</h4>
+          <p>Tổ chức thi trong lớp hoặc liên lớp. Khán giả bình chọn "bài phát biểu truyền cảm hứng nhất".</p>
+        </div>
+        <div class="app-card gold">
+          <div class="app-icon">📣</div>
+          <h4>Diễn đàn thanh niên</h4>
+          <p>Mô phỏng diễn đàn: mỗi HS đại diện một "phong trào" và thuyết phục các bạn tham gia.</p>
+        </div>
+        <div class="app-card red">
+          <div class="app-icon">📱</div>
+          <h4>Chiến dịch truyền thông</h4>
+          <p>Thiết kế poster / infographic / story mạng xã hội từ thông điệp bài phát biểu.</p>
+        </div>
+        <div class="app-card teal">
+          <div class="app-icon">📰</div>
+          <h4>Bản tin học đường</h4>
+          <p>Đăng bài phát biểu lên bản tin trường hoặc góc sáng tạo của lớp.</p>
+        </div>
+        <div class="app-card">
+          <div class="app-icon">🎭</div>
+          <h4>Nhập vai & Kịch bản</h4>
+          <p>Xây dựng kịch bản lễ phát động hoàn chỉnh: MC + người phát biểu + khán giả phản ứng.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: CHINH SUA -->
+  <div class="slide" id="slide7">
+    <div class="slide-content">
+      <div class="slide-header">
+        <div class="slide-step gold">Vận dụng 4.2</div>
+        <div>
+          <div class="slide-title">Phản hồi – Chỉnh sửa – Hoàn thiện sản phẩm</div>
+          <div class="slide-subtitle">3 phút chỉnh sửa · Chia sẻ câu kết hay nhất · Bình chọn cả lớp</div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="col-box">
+          <h3>🔄 Quy trình chỉnh sửa</h3>
+          <ul class="point-list">
+            <li>Đọc Phiếu PF của bạn → Xác định 2–3 điểm cần chỉnh sửa</li>
+            <li>Dùng Bảng kiểm BK để tự đánh giá bài viết sau chỉnh sửa</li>
+            <li>Viết lại lời kêu gọi hành động – câu kết ấn tượng nhất</li>
+            <li>Ghi câu kết hay nhất ra giấy nhớ / dán lên bảng lớp</li>
+          </ul>
+        </div>
+        <div class="col-box green">
+          <h3>✨ Tổng kết & Hướng về nhà</h3>
+          <ul class="point-list">
+            <li>Chia sẻ câu kết ấn tượng nhất trước lớp (3–4 HS)</li>
+            <li>Cả lớp bình chọn câu kết hay nhất bằng cách vỗ tay</li>
+            <li>Về nhà: Hoàn thiện bài phát biểu ≥ 250 chữ</li>
+            <li>Tuỳ chọn: Quay video / Thiết kế poster truyền thông</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 16px; background: var(--navy); border-radius: 8px; padding: 18px 22px; text-align: center;">
+        <p style="font-size: 15px; color: white; font-weight: 700;">Viết tốt = <span style="color: var(--gold2)">Chuẩn bị</span> → <span style="color: #86EFAC">Lập dàn ý</span> → <span style="color: #FDE68A">Viết bài</span> → <span style="color: #C4B5FD">Xem lại & Chỉnh sửa</span> → <span style="color: white">Công bố</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: TIEN TRINH -->
+  <div class="slide" id="slide8">
+    <div class="slide-content">
+      <div class="slide-header">
+        <div class="slide-step purple">Kế hoạch giờ học</div>
+        <div>
+          <div class="slide-title">Tiến trình dạy học – 25 đến 30 phút</div>
+          <div class="slide-subtitle">Hoạt động Luyện tập + Vận dụng</div>
+        </div>
+      </div>
+      <div class="timeline-wrap">
+        <div class="time-item">
+          <div class="time-head"><div class="time-min">1–5<span>'</span></div><div class="time-name">LT 3.1</div></div>
+          <div class="time-body">Chọn chủ đề · Lập dàn ý cá nhân (4') · Chia sẻ cặp đôi (1')<div class="time-tool">Phiếu PT + Thẻ TH</div></div>
+        </div>
+        <div class="time-item">
+          <div class="time-head green"><div class="time-min">5–6<span>'</span></div><div class="time-name">Báo cáo LT 3.1</div></div>
+          <div class="time-body">2–3 HS trình bày dàn ý · Nhận xét · GV chốt<div class="time-tool">Bảng lớp</div></div>
+        </div>
+        <div class="time-item">
+          <div class="time-head green"><div class="time-min">6–14<span>'</span></div><div class="time-name">LT 3.2</div></div>
+          <div class="time-body">Viết bài (7') · Đổi bài phản hồi PF (3') · Đọc to trước lớp (2')<div class="time-tool">Phiếu PF · BK</div></div>
+        </div>
+        <div class="time-item">
+          <div class="time-head gold"><div class="time-min">14–16<span>'</span></div><div class="time-name">Kết luận LT</div></div>
+          <div class="time-body">GV nhận xét · Chỉ ra điểm mạnh · Dẫn vào Vận dụng<div class="time-tool">Slide</div></div>
+        </div>
+        <div class="time-item">
+          <div class="time-head purple"><div class="time-min">16–22<span>'</span></div><div class="time-name">VD 4.1</div></div>
+          <div class="time-body">Mô phỏng lễ phát động · 3–4 HS phát biểu · Đánh giá đồng đẳng<div class="time-tool">Rubric</div></div>
+        </div>
+        <div class="time-item">
+          <div class="time-head gold"><div class="time-min">22–30<span>'</span></div><div class="time-name">VD 4.2</div></div>
+          <div class="time-body">Chỉnh sửa (3') · Chia sẻ câu kết · GV tổng kết · Giao bài về nhà<div class="time-tool">BK · Phiếu PF</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========= PHIEU TIM Y PT ========= -->
+<div id="panel-pt" class="panel">
+<div class="ws-wrap">
+  <div class="ws-card">
+    <div class="ws-head">
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <span class="ws-badge blue">Phiếu học tập PT</span>
+          <span class="ws-badge green">Cá nhân</span>
+        </div>
+        <h2>Phiếu tìm ý / lập dàn ý – Bài phát biểu trong lễ phát động</h2>
+        <p>Chọn chủ đề, xác định mục tiêu giao tiếp và lập dàn ý theo cấu trúc 3 phần</p>
+      </div>
+    </div>
+    <div class="ws-body">
+      <div class="info-box"><strong>Hướng dẫn:</strong> Hoàn thành phiếu trong 4 phút. Viết từ khoá và ý tưởng chính – chưa cần câu hoàn chỉnh. Tham chiếu ngữ liệu mẫu đã học nếu cần định hướng cấu trúc.</div>
+
+      <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;">① Chọn chủ đề tình huống:</p>
+      <div class="topic-cards" id="topicCards">
+        <div class="topic-card t1" onclick="selectTopic(0)" id="tc0"><div class="t-icon">🌿</div><div class="t-name">Sống xanh</div><div class="t-hint">Giảm rác nhựa</div></div>
+        <div class="topic-card t2" onclick="selectTopic(1)" id="tc1"><div class="t-icon">📚</div><div class="t-name">Đọc sách</div><div class="t-hint">Văn hoá đọc</div></div>
+        <div class="topic-card t3" onclick="selectTopic(2)" id="tc2"><div class="t-icon">🛡</div><div class="t-name">Phòng chống BLHĐ</div><div class="t-hint">An toàn học đường</div></div>
+        <div class="topic-card t4" onclick="selectTopic(3)" id="tc3"><div class="t-icon">🩸</div><div class="t-name">Hiến máu</div><div class="t-hint">Nhân đạo</div></div>
+        <div class="topic-card t5" onclick="selectTopic(4)" id="tc4"><div class="t-icon">🛠</div><div class="t-name">Học nghề</div><div class="t-hint">Cộng đồng</div></div>
+      </div>
+
+      <table class="ws-table" style="margin-bottom:20px;">
+        <tbody>
+          <tr><td class="label">Họ và tên HS:</td><td><textarea rows="1" placeholder="..."></textarea></td></tr>
+          <tr><td class="label">Chủ đề phong trào:</td><td><textarea rows="1" placeholder="Điền tên phong trào cụ thể..." id="ptTopic"></textarea></td></tr>
+          <tr><td class="label">Người nghe (đối tượng):</td><td><textarea rows="1" placeholder="Ví dụ: Học sinh toàn trường, phụ huynh, cán bộ đoàn..."></textarea></td></tr>
+          <tr><td class="label" style="color:var(--green);background:#EDFAF0;">Thông điệp trung tâm <br><small>(1 câu duy nhất)</small></td><td><textarea rows="2" placeholder="Câu duy nhất thể hiện điều bạn muốn người nghe nghĩ / làm / cảm nhận..."></textarea></td></tr>
+        </tbody>
+      </table>
+
+      <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;">② Lập dàn ý:</p>
+
+      <div class="struct-section">
+        <div class="struct-section-head blue">① MỞ ĐẦU <span class="struct-tag">Gây chú ý – Giới thiệu phong trào</span></div>
+        <div class="struct-field">
+          <label>Cách mở đầu chọn:</label>
+          <textarea rows="2" placeholder="□ Câu hỏi tu từ  □ Số liệu gây ấn tượng  □ Câu chuyện ngắn  □ Lời chào trang trọng + câu dẫn&#10;Nội dung: ..."></textarea>
+        </div>
+        <div class="struct-field">
+          <label>Tác dụng dự kiến:</label>
+          <textarea rows="2" placeholder="Cách mở đầu này giúp gì cho người phát biểu?"></textarea>
+        </div>
+      </div>
+
+      <div class="struct-section">
+        <div class="struct-section-head green">② THÂN BÀI <span class="struct-tag">3 luận điểm</span></div>
+        <div class="struct-field">
+          <label>Luận điểm 1 – Thực trạng:</label>
+          <textarea rows="2" placeholder="Vấn đề hiện tại là gì? Số liệu / bằng chứng cụ thể?"></textarea>
+        </div>
+        <div class="struct-field">
+          <label>Luận điểm 2 – Ý nghĩa phong trào:</label>
+          <textarea rows="2" placeholder="Phong trào này có ý nghĩa gì? Tác động ra sao? Câu chuyện / cảm xúc?"></textarea>
+        </div>
+        <div class="struct-field">
+          <label>Luận điểm 3 – Kêu gọi hành động:</label>
+          <textarea rows="2" placeholder="Đề xuất hành động cụ thể, khả thi. Ai làm gì, khi nào, ở đâu?"></textarea>
+        </div>
+      </div>
+
+      <div class="struct-section">
+        <div class="struct-section-head purple">③ KẾT THÚC <span class="struct-tag">Lời kêu gọi + Khẩu hiệu</span></div>
+        <div class="struct-field">
+          <label>Câu kết ấn tượng:</label>
+          <textarea rows="2" placeholder="Câu kết phải: trực tiếp, dễ nhớ, có thể lan toả. Ví dụ: 'Hãy cùng nhau biến ngôi trường này thành...'"></textarea>
+        </div>
+        <div class="struct-field">
+          <label>Khẩu hiệu / Cam kết:</label>
+          <textarea rows="2" placeholder="1 câu khẩu hiệu ngắn gọn, giàu nhịp điệu, đại diện cho phong trào..."></textarea>
+        </div>
+      </div>
+
+      <div class="ws-actions">
+        <button class="ws-btn secondary" onclick="clearPanel('pt')">Xoá tất cả</button>
+        <button class="ws-btn primary" onclick="printPanel()">In phiếu</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========= WRITING PANEL ========= -->
+<div id="panel-writing" class="panel">
+<div class="ws-wrap">
+  <div class="ws-card">
+    <div class="ws-head">
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <span class="ws-badge green">Luyện tập 3.2</span>
+          <span class="ws-badge blue">Cá nhân</span>
+        </div>
+        <h2>Viết bài & Phản hồi đồng đẳng</h2>
+        <p>Viết bài theo dàn ý (7 phút) → Phản hồi bài của bạn theo Phiếu PF (3 phút)</p>
+      </div>
+    </div>
+    <div class="ws-body">
+      <div class="info-box"><strong>Lưu ý:</strong> Đọc to câu vừa viết để cảm nhận nhịp điệu. Cố gắng dùng ít nhất 1 câu hỏi tu từ hoặc điệp ngữ. Tham chiếu Bảng kiểm BK (tab bên cạnh) trong khi viết.</div>
+
+      <div class="writing-area">
+        <div class="writing-toolbar">
+          <span>✍️ Bài viết của tôi</span>
+          <button onclick="insertText('Hỏi tu từ: ')" style="font-size:11px;padding:4px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-family:inherit">+ Câu hỏi tu từ</button>
+          <button onclick="insertText('Đó là khi... Đó là khi... Đó là khi... ')" style="font-size:11px;padding:4px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-family:inherit">+ Điệp ngữ</button>
+          <button onclick="insertText('Hãy cùng nhau ')" style="font-size:11px;padding:4px 10px;background:var(--bg2);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-family:inherit">+ Lời kêu gọi</button>
+          <div class="word-count" id="wordCount">0 chữ</div>
+        </div>
+        <textarea id="writingArea" placeholder="Bắt đầu viết bài phát biểu của bạn ở đây...&#10;&#10;Kính thưa thầy cô, kính thưa các bạn thân mến!&#10;..." oninput="updateWordCount()" rows="12"></textarea>
+      </div>
+
+      <div style="margin-top:24px;margin-bottom:12px;">
+        <p style="font-size:13px;font-weight:700;color:var(--navy);">📋 Phiếu phản hồi / chỉnh sửa (PF) – Điền sau khi đọc bài của bạn</p>
+        <p style="font-size:12px;color:var(--text2);margin-top:4px;">Người viết: _________________________ &nbsp;&nbsp; Người phản hồi: _________________________</p>
+      </div>
+
+      <table class="ws-table">
+        <thead><tr><th style="width:40%">Câu hỏi phản hồi</th><th style="width:35%">Nhận xét của bạn đọc</th><th style="width:25%">Kế hoạch chỉnh sửa</th></tr></thead>
+        <tbody id="pfBody">
+          <tr><td class="label" style="background:white;color:var(--text2);font-weight:normal;width:40%">1. Thông điệp trung tâm là gì? Có rõ không?</td><td><textarea rows="2" placeholder="Nhận xét..."></textarea></td><td><textarea rows="2" placeholder="Sẽ chỉnh sửa..."></textarea></td></tr>
+          <tr><td class="label" style="background:#F9F9F9;color:var(--text2);font-weight:normal;width:40%">2. Câu nào khiến bạn muốn hành động nhất?</td><td><textarea rows="2" placeholder="Dẫn chứng cụ thể..."></textarea></td><td><textarea rows="2" placeholder="Sẽ chỉnh sửa..."></textarea></td></tr>
+          <tr><td class="label" style="background:white;color:var(--text2);font-weight:normal;width:40%">3. Phần nào chưa thuyết phục? Cần thêm gì?</td><td><textarea rows="2" placeholder="Nhận xét..."></textarea></td><td><textarea rows="2" placeholder="Sẽ chỉnh sửa..."></textarea></td></tr>
+          <tr><td class="label" style="background:#F9F9F9;color:var(--text2);font-weight:normal;width:40%">4. Ngôn ngữ có giàu cảm xúc và nhịp điệu không?</td><td><textarea rows="2" placeholder="Có / chưa / cần thêm..."></textarea></td><td><textarea rows="2" placeholder="Sẽ chỉnh sửa..."></textarea></td></tr>
+          <tr><td class="label" style="background:white;color:var(--text2);font-weight:normal;width:40%">5. Lời kêu gọi cuối bài có ấn tượng không?</td><td><textarea rows="2" placeholder="Nhận xét..."></textarea></td><td><textarea rows="2" placeholder="Sẽ chỉnh sửa..."></textarea></td></tr>
+          <tr><td class="label" style="background:#EDFAF0;color:var(--green);font-weight:600;width:40%">Điểm mạnh nổi bật nhất của bài:</td><td colspan="2"><textarea rows="2" placeholder="Nhận xét tích cực..."></textarea></td></tr>
+        </tbody>
+      </table>
+
+      <div class="ws-actions">
+        <button class="ws-btn secondary" onclick="document.getElementById('writingArea').value='';updateWordCount()">Xoá bài viết</button>
+        <button class="ws-btn primary" onclick="printPanel()">In phiếu PF</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========= BANG KIEM BK ========= -->
+<div id="panel-bk" class="panel">
+<div class="ws-wrap">
+  <div class="ws-card">
+    <div class="ws-head">
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:8px"><span class="ws-badge blue">Bảng kiểm BK</span><span class="ws-badge purple">Tự đánh giá</span></div>
+        <h2>Bảng kiểm ngôn ngữ và kĩ thuật thuyết phục</h2>
+        <p>Sử dụng khi viết bài và soát lại. Đánh dấu ✓ nếu đã có, ✗ nếu còn thiếu. Tự tính điểm.</p>
+      </div>
+    </div>
+    <div class="ws-body">
+      <div class="checklist-ws">
+        <div class="cl-group cl-navy" id="bk1">
+          <div class="cl-head navy">📊 Logos – Lí lẽ & Bằng chứng</div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Có số liệu / thống kê cụ thể (Ví dụ: "Mỗi ngày có hơn 8 triệu tấn...")</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Có hình ảnh so sánh giúp số liệu dễ hình dung</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Có ví dụ cụ thể, thực tế, gần gũi với người nghe</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Lập luận logic, có trình tự rõ ràng (thực trạng → ý nghĩa → kêu gọi)</div></div>
+        </div>
+        <div class="cl-group cl-green" id="bk2">
+          <div class="cl-head green">❤️ Pathos – Cảm xúc & Câu chuyện</div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Có câu chuyện hoặc hình ảnh gợi cảm xúc</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Ngôn ngữ giàu nhịp điệu, đọc to nghe tự nhiên</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Có điệp ngữ hoặc điệp cấu trúc (Ví dụ: "Đó là khi... Đó là khi...")</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Có câu cảm thán hoặc ngôn ngữ cổ vũ</div></div>
+        </div>
+        <div class="cl-group cl-purple" id="bk3">
+          <div class="cl-head purple">🏅 Ethos – Uy tín & Kết nối</div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Có cam kết / lời hứa cá nhân của người nói</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Người nói xưng "chúng ta" – thể hiện đại diện tập thể</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Giọng điệu tôn trọng, chân thành với người nghe</div></div>
+        </div>
+        <div class="cl-group cl-gold" id="bk4">
+          <div class="cl-head gold">🎯 Cấu trúc & Lời kêu gọi</div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Có câu hỏi tu từ thu hút sự chú ý</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Lời kêu gọi hành động trực tiếp, cụ thể</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Câu kết ấn tượng, dễ nhớ, có thể lan toả</div></div>
+          <div class="cl-item" onclick="toggleCL(this)"><div class="cl-cb"></div><div class="cl-text">Thông điệp trung tâm lặp lại ít nhất 2 lần trong bài</div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;background:var(--bg2);border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:20px;">
+        <div>
+          <p style="font-size:13px;font-weight:700;color:var(--navy);">Tổng số tiêu chí đã đạt:</p>
+          <p style="font-size:28px;font-weight:800;color:var(--navy);" id="bkScore">0 / 15</p>
+        </div>
+        <div style="flex:1;">
+          <div style="background:white;border-radius:6px;height:12px;overflow:hidden;border:1px solid var(--border);">
+            <div id="bkBar" style="height:100%;background:var(--green);width:0%;transition:width .4s;"></div>
+          </div>
+          <p style="font-size:12px;color:var(--text2);margin-top:6px;" id="bkFeedback">Bắt đầu kiểm tra bài viết của bạn...</p>
+        </div>
+        <button class="ws-btn secondary" onclick="resetBK()">Đặt lại</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========= RUBRIC ========= -->
+<div id="panel-rubric" class="panel">
+<div class="ws-wrap">
+  <div class="ws-card">
+    <div class="ws-head">
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:8px"><span class="ws-badge blue">Rubric đánh giá</span><span class="ws-badge purple">Đồng đẳng & GV</span></div>
+        <h2>Rubric đánh giá bài viết phát biểu</h2>
+        <p>Sử dụng khi đánh giá bài viết của bạn hoặc khi GV cho điểm. Tổng: 20 điểm.</p>
+      </div>
+    </div>
+    <div class="ws-body">
+      <table class="rubric-table" id="rubricTable">
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th><span class="score-badge score-4">Xuất sắc – 4đ</span></th>
+            <th><span class="score-badge score-3">Đạt – 3đ</span></th>
+            <th><span class="score-badge score-2">Cần cải thiện – 2đ</span></th>
+            <th><span class="score-badge score-1">Chưa đạt – 1đ</span></th>
+            <th style="width:80px;background:var(--navy);color:white;">Điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-max="4">
+            <td>1. Thông điệp trung tâm</td>
+            <td>Rõ ràng, xuyên suốt, ấn tượng, lặp lại đúng lúc</td>
+            <td>Rõ ràng, có mặt ở 2/3 phần bài</td>
+            <td>Mờ nhạt, chỉ xuất hiện 1 lần</td>
+            <td>Không xác định được thông điệp</td>
+            <td style="background:white;"><select onchange="updateRubricScore()" style="border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:13px;width:60px;"><option value="">–</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></td>
+          </tr>
+          <tr data-max="4">
+            <td>2. Cấu trúc 3 phần</td>
+            <td>Đủ 3 phần, chuyển tiếp mượt mà, tự nhiên</td>
+            <td>Đủ 3 phần, chuyển tiếp còn cứng nhắc</td>
+            <td>Thiếu 1 phần hoặc lộn xộn</td>
+            <td>Không có cấu trúc rõ ràng</td>
+            <td style="background:#F9F9F9;"><select onchange="updateRubricScore()" style="border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:13px;width:60px;"><option value="">–</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></td>
+          </tr>
+          <tr data-max="4">
+            <td>3. Lí lẽ & Dẫn chứng</td>
+            <td>Lí lẽ thuyết phục, dẫn chứng xác thực, đa dạng (logos + pathos)</td>
+            <td>Có lí lẽ và ít nhất 1 dẫn chứng cụ thể</td>
+            <td>Lí lẽ chung chung, thiếu dẫn chứng</td>
+            <td>Không có lí lẽ / dẫn chứng</td>
+            <td style="background:white;"><select onchange="updateRubricScore()" style="border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:13px;width:60px;"><option value="">–</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></td>
+          </tr>
+          <tr data-max="4">
+            <td>4. Ngôn ngữ cổ vũ & Cảm xúc</td>
+            <td>Giàu cảm xúc, nhịp điệu tốt, sử dụng ≥ 2 chiến lược thuyết phục</td>
+            <td>Có cảm xúc, sử dụng 1 chiến lược rõ ràng</td>
+            <td>Ngôn ngữ bình thường, ít cảm xúc</td>
+            <td>Khô khan, thiếu sức thuyết phục</td>
+            <td style="background:#F9F9F9;"><select onchange="updateRubricScore()" style="border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:13px;width:60px;"><option value="">–</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></td>
+          </tr>
+          <tr data-max="4">
+            <td>5. Lời kêu gọi hành động</td>
+            <td>Trực tiếp, cụ thể, ấn tượng, dễ nhớ và lan toả</td>
+            <td>Có lời kêu gọi nhưng còn chung chung</td>
+            <td>Lời kêu gọi mờ nhạt, không cụ thể</td>
+            <td>Không có lời kêu gọi hành động</td>
+            <td style="background:white;"><select onchange="updateRubricScore()" style="border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-size:13px;width:60px;"><option value="">–</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" style="background:var(--bg2);font-weight:700;color:var(--navy);padding:12px 14px;font-size:14px;">TỔNG ĐIỂM</td>
+            <td style="background:var(--bg2);font-weight:800;font-size:20px;color:var(--navy);text-align:center;padding:8px;" id="rubricTotal">–</td>
+          </tr>
+          <tr>
+            <td colspan="6" style="background:white;padding:12px 14px;">
+              <p style="font-size:12px;color:var(--text2);margin-bottom:6px;font-weight:600;">Nhận xét tổng quát:</p>
+              <textarea style="width:100%;border:1px solid var(--border);border-radius:6px;padding:10px;font-family:'Be Vietnam Pro',sans-serif;font-size:13px;resize:none;min-height:60px;outline:none;" placeholder="Điểm mạnh: ... Điểm cần cải thiện: ..."></textarea>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div style="margin-top:16px;background:var(--bg2);border-radius:8px;padding:14px 18px;">
+        <p style="font-size:12px;color:var(--text2);"><strong style="color:var(--navy)">Thang điểm:</strong> 18–20: Xuất sắc &nbsp;|&nbsp; 14–17: Đạt &nbsp;|&nbsp; 10–13: Cần cải thiện &nbsp;|&nbsp; Dưới 10: Chưa đạt</p>
+      </div>
+
+      <div class="ws-actions">
+        <button class="ws-btn secondary" onclick="resetRubric()">Đặt lại điểm</button>
+        <button class="ws-btn primary" onclick="printPanel()">In rubric</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ========= SIM PHAT BIEU ========= -->
+<div id="panel-sim" class="panel">
+<div class="ws-wrap">
+  <div class="ws-card">
+    <div class="ws-head">
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:8px"><span class="ws-badge purple">Vận dụng 4.1</span><span class="ws-badge gold">Mô phỏng</span></div>
+        <h2>Mô phỏng lễ phát động – Phát biểu trước tập thể</h2>
+        <p>Chọn người phát biểu, theo dõi và đánh giá đồng đẳng theo rubric</p>
+      </div>
+    </div>
+    <div class="ws-body">
+      <div class="sim-stage">
+        <h3>🎤 Sân khấu Lễ Phát Động Thu Nhỏ</h3>
+        <p>"Hãy nói – không đọc nguyên văn. Bạn có 1–1,5 phút để truyền cảm hứng cho cả lớp!"</p>
+        <div class="speaker-slots">
+          <div class="speaker-slot" onclick="selectSpeaker(0)" id="sp0"><div class="sp-num">1</div><div class="sp-label">Người phát biểu</div><div class="sp-status" id="sps0">Chờ...</div></div>
+          <div class="speaker-slot" onclick="selectSpeaker(1)" id="sp1"><div class="sp-num">2</div><div class="sp-label">Người phát biểu</div><div class="sp-status" id="sps1">Chờ...</div></div>
+          <div class="speaker-slot" onclick="selectSpeaker(2)" id="sp2"><div class="sp-num">3</div><div class="sp-label">Người phát biểu</div><div class="sp-status" id="sps2">Chờ...</div></div>
+          <div class="speaker-slot" onclick="selectSpeaker(3)" id="sp3"><div class="sp-num">4</div><div class="sp-label">Người phát biểu</div><div class="sp-status" id="sps3">Chờ...</div></div>
+        </div>
+        <div class="audience-rating" id="audienceRating" style="display:none;">
+          <button class="rate-btn" onclick="rateIt(this, '💡 Thông điệp rõ ràng')">💡 Thông điệp rõ ràng</button>
+          <button class="rate-btn" onclick="rateIt(this, '❤️ Truyền cảm xúc tốt')">❤️ Truyền cảm xúc tốt</button>
+          <button class="rate-btn" onclick="rateIt(this, '📢 Lời kêu gọi mạnh mẽ')">📢 Lời kêu gọi mạnh mẽ</button>
+          <button class="rate-btn" onclick="rateIt(this, '🎵 Nhịp điệu tốt')">🎵 Nhịp điệu tốt</button>
+        </div>
+      </div>
+
+      <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;">📋 Đánh giá đồng đẳng – Người phát biểu số: <span id="curSpeakerLabel">–</span></p>
+
+      <table class="rubric-table" id="simRubric">
+        <thead>
+          <tr>
+            <th>Tiêu chí quan sát</th>
+            <th><span class="score-badge score-4">Rất tốt</span></th>
+            <th><span class="score-badge score-3">Tốt</span></th>
+            <th><span class="score-badge score-2">Cần cải thiện</span></th>
+            <th style="width:80px;background:var(--navy);color:white;">Đánh giá</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nội dung: Thông điệp rõ ràng, đủ 3 phần</td><td>Rất rõ, đầy đủ, ấn tượng</td><td>Rõ, đủ ý cơ bản</td><td>Mờ nhạt, thiếu ý</td><td><select style="border:1px solid var(--border);border-radius:4px;padding:4px;font-size:13px;width:80px;"><option>–</option><option>Rất tốt</option><option>Tốt</option><option>Cần cải</option></select></td></tr>
+          <tr><td>Ngôn ngữ: Giàu cảm xúc, có nhịp điệu</td><td>Xuất sắc, truyền cảm</td><td>Có cảm xúc</td><td>Khô khan</td><td><select style="border:1px solid var(--border);border-radius:4px;padding:4px;font-size:13px;width:80px;"><option>–</option><option>Rất tốt</option><option>Tốt</option><option>Cần cải</option></select></td></tr>
+          <tr><td>Phong thái: Tự tin, giao tiếp mắt với khán giả</td><td>Tự tin, cuốn hút</td><td>Tự tin cơ bản</td><td>Còn rụt rè</td><td><select style="border:1px solid var(--border);border-radius:4px;padding:4px;font-size:13px;width:80px;"><option>–</option><option>Rất tốt</option><option>Tốt</option><option>Cần cải</option></select></td></tr>
+          <tr><td>Lời kêu gọi cuối: Ấn tượng và trực tiếp</td><td>Rất ấn tượng, dễ nhớ</td><td>Rõ ràng</td><td>Mờ nhạt</td><td><select style="border:1px solid var(--border);border-radius:4px;padding:4px;font-size:13px;width:80px;"><option>–</option><option>Rất tốt</option><option>Tốt</option><option>Cần cải</option></select></td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:16px;">
+        <p style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:8px;">💬 Nhận xét nhanh (30 giây):</p>
+        <div class="feedback-wrap">
+          <div class="feedback-box">
+            <h4 class="green">✅ Điểm mạnh (ít nhất 1 điểm):</h4>
+            <textarea placeholder="Câu / phần nào ấn tượng nhất?&#10;Chiến lược nào được dùng hiệu quả?"></textarea>
+          </div>
+          <div class="feedback-box">
+            <h4 class="navy">💡 Gợi ý cải thiện (1 điểm):</h4>
+            <textarea placeholder="Nếu được chỉnh sửa 1 điểm, bạn sẽ đề xuất gì?"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;background:#F3EFFE;border-radius:8px;padding:14px 18px;">
+        <p style="font-size:13px;font-weight:700;color:var(--purple);margin-bottom:8px;">🏆 Câu kết ấn tượng nhất của lớp:</p>
+        <textarea style="width:100%;border:1px solid #C4B5FD;border-radius:6px;padding:10px;font-family:'Be Vietnam Pro',sans-serif;font-size:14px;resize:none;min-height:60px;outline:none;background:white;" placeholder="Ghi câu kết hay nhất mà cả lớp bình chọn..."></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== NAV & PANELS =====
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== SLIDES =====
+const totalSlides = 8;
+let currentSlide = 1;
+const dots = document.getElementById('slideDots');
+for (let i = 1; i <= totalSlides; i++) {
+  const d = document.createElement('div');
+  d.className = 'slide-dot' + (i === 1 ? ' active' : '');
+  d.onclick = () => goSlide(i);
+  dots.appendChild(d);
+}
+function goSlide(n) {
+  document.getElementById('slide' + currentSlide).classList.remove('active');
+  document.querySelectorAll('.slide-dot')[currentSlide - 1].classList.remove('active');
+  currentSlide = n;
+  document.getElementById('slide' + currentSlide).classList.add('active');
+  document.querySelectorAll('.slide-dot')[currentSlide - 1].classList.add('active');
+  document.getElementById('slideCounter').textContent = `Slide ${currentSlide} / ${totalSlides}`;
+  document.getElementById('btnPrev').disabled = currentSlide === 1;
+  document.getElementById('btnNext').disabled = currentSlide === totalSlides;
+}
+function changeSlide(dir) { goSlide(Math.max(1, Math.min(totalSlides, currentSlide + dir)); }
+
+// ===== TOPIC SELECT =====
+let selectedTopic = -1;
+const topicNames = ['Phong trào Sống xanh – Giảm rác nhựa', 'Phong trào Đọc sách – Văn hoá đọc', 'Phong trào Phòng chống bạo lực học đường', 'Phong trào Hiến máu nhân đạo', 'Phong trào Học nghề – Phục vụ cộng đồng'];
+function selectTopic(i) {
+  if (selectedTopic >= 0) document.getElementById('tc' + selectedTopic).classList.remove('selected');
+  selectedTopic = i;
+  document.getElementById('tc' + i).classList.add('selected');
+  document.getElementById('ptTopic').value = topicNames[i];
+  showToast('Đã chọn: ' + topicNames[i]);
+}
+
+// ===== WORD COUNT =====
+function updateWordCount() {
+  const text = document.getElementById('writingArea').value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const wc = document.getElementById('wordCount');
+  wc.textContent = words + ' chữ';
+  wc.style.color = words >= 200 ? 'var(--green)' : words >= 80 ? 'var(--gold)' : 'var(--text2)';
+}
+
+function insertText(t) {
+  const ta = document.getElementById('writingArea');
+  const pos = ta.selectionStart;
+  ta.value = ta.value.slice(0, pos) + t + ta.value.slice(pos);
+  ta.selectionStart = ta.selectionEnd = pos + t.length;
+  ta.focus();
+  updateWordCount();
+}
+
+// ===== CHECKLIST BK =====
+let bkCount = 0;
+const bkTotal = 15;
+function toggleCL(item) {
+  const cb = item.querySelector('.cl-cb');
+  const wasChecked = cb.classList.contains('checked');
+  cb.classList.toggle('checked');
+  bkCount += wasChecked ? -1 : 1;
+  updateBKScore();
+}
+function updateBKScore() {
+  document.getElementById('bkScore').textContent = bkCount + ' / ' + bkTotal;
+  document.getElementById('bkBar').style.width = (bkCount / bkTotal * 100) + '%';
+  const msgs = ['Bắt đầu kiểm tra...', 'Tiếp tục kiểm tra...', 'Đang tốt lên!', 'Gần hoàn thiện!', 'Bài viết rất thuyết phục! 🎉'];
+  const idx = Math.floor(bkCount / bkTotal * 4);
+  document.getElementById('bkFeedback').textContent = msgs[Math.min(idx, 4)];
+}
+function resetBK() {
+  document.querySelectorAll('.cl-cb.checked').forEach(cb => cb.classList.remove('checked'));
+  bkCount = 0;
+  updateBKScore();
+}
+
+// ===== RUBRIC =====
+function updateRubricScore() {
+  let total = 0, filled = 0;
+  document.querySelectorAll('#rubricTable tbody select').forEach(sel => {
+    if (sel.value) { total += parseInt(sel.value); filled++; }
+  });
+  document.getElementById('rubricTotal').textContent = filled > 0 ? total + ' / 20' : '–';
+}
+function resetRubric() {
+  document.querySelectorAll('#rubricTable tbody select').forEach(s => s.value = '');
+  document.getElementById('rubricTotal').textContent = '–';
+}
+
+// ===== SIMULATION =====
+let currentSpeaker = -1;
+const speakerStatuses = ['Chờ...', 'Chờ...', 'Chờ...', 'Chờ...'];
+function selectSpeaker(i) {
+  if (currentSpeaker >= 0) {
+    speakerStatuses[currentSpeaker] = '✅ Xong';
+    document.getElementById('sps' + currentSpeaker).textContent = '✅ Xong';
+    document.getElementById('sp' + currentSpeaker).classList.remove('active');
+  }
+  currentSpeaker = i;
+  document.getElementById('sp' + i).classList.add('active');
+  speakerStatuses[i] = '🎤 Đang phát biểu';
+  document.getElementById('sps' + i).textContent = '🎤 Đang phát biểu';
+  document.getElementById('curSpeakerLabel').textContent = i + 1;
+  document.getElementById('audienceRating').style.display = 'flex';
+  showToast('Người phát biểu số ' + (i + 1) + ' bắt đầu!');
+}
+function rateIt(btn, label) {
+  btn.classList.toggle('rated');
+  showToast(btn.classList.contains('rated') ? '✓ Đã đánh dấu: ' + label : 'Đã bỏ đánh dấu: ' + label);
+}
+
+// ===== UTILITIES =====
+function clearPanel(id) {
+  document.querySelectorAll('#panel-' + id + ' textarea').forEach(ta => ta.value = '');
+  showToast('Đã xoá tất cả nội dung');
+}
+function printPanel() { window.print(); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Fix syntax error in changeSlide
+</script>
+<script>
+// Patch the changeSlide fix
+document.getElementById('btnPrev').onclick = () => goSlide(Math.max(1, currentSlide - 1));
+document.getElementById('btnNext').onclick = () => goSlide(Math.min(totalSlides, currentSlide + 1));
+</script>
+</body>
+</html>
